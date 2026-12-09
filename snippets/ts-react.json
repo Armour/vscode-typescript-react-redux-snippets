@@ -1,46 +1,233 @@
 {
+  "TypeScript-React: Functional Component": {
+    "prefix": "_tsrfc",
+    "description": "Create a typed React functional component",
+    "body": [
+      "import React from 'react';",
+      "",
+      "interface ${1:ComponentName}Props {",
+      "  ${2}",
+      "}",
+      "",
+      "export const ${1:ComponentName}: React.FC<${1:ComponentName}Props> = (${3:props}) => {",
+      "  return (",
+      "    ${4:<div>Body</div>}",
+      "  );",
+      "};",
+      "",
+      "export default ${1:ComponentName};"
+    ]
+  },
+  "TypeScript-React: Functional Component with Redux Toolkit": {
+    "prefix": "_tsrfcrtk",
+    "description": "Create a React functional component using typed Redux Toolkit hooks",
+    "body": [
+      "import React from 'react';",
+      "",
+      "import { useAppDispatch, useAppSelector } from '${1:store}';",
+      "",
+      "interface ${2:ComponentName}Props {",
+      "  ${3}",
+      "}",
+      "",
+      "export const ${2:ComponentName}: React.FC<${2:ComponentName}Props> = () => {",
+      "  const dispatch = useAppDispatch();",
+      "  const ${4:data} = useAppSelector((state) => state.${5:slice});",
+      "",
+      "  return (",
+      "    ${6:<div>Body</div>}",
+      "  );",
+      "};",
+      "",
+      "export default ${2:ComponentName};"
+    ]
+  },
+  "TypeScript-React: Functional Component with i18n": {
+    "prefix": "_tsrfci",
+    "description": "Create a React functional component with react-i18next useTranslation hook",
+    "body": [
+      "import React from 'react';",
+      "import { useTranslation } from 'react-i18next';",
+      "",
+      "interface ${1:ComponentName}Props {",
+      "  ${2}",
+      "}",
+      "",
+      "export const ${1:ComponentName}: React.FC<${1:ComponentName}Props> = () => {",
+      "  const { t } = useTranslation('${3:common}');",
+      "",
+      "  return (",
+      "    ${4:<span>{t('text')}</span>}",
+      "  );",
+      "};",
+      "",
+      "export default ${1:ComponentName};"
+    ]
+  },
+  "TypeScript-React: useState hook": {
+    "prefix": "_us",
+    "description": "Typed React useState hook",
+    "body": [
+      "const [${1:state}, set${1/(.*)/${1:/capitalize}/}] = useState<${2:string}>(${3:''});"
+    ]
+  },
+  "TypeScript-React: useEffect hook": {
+    "prefix": "_ue",
+    "description": "React useEffect hook",
+    "body": [
+      "useEffect(() => {",
+      "  ${1}",
+      "}, [${2}]);"
+    ]
+  },
+  "TypeScript-React: useEffect hook with cleanup": {
+    "prefix": "_uec",
+    "description": "React useEffect hook with cleanup function",
+    "body": [
+      "useEffect(() => {",
+      "  ${1}",
+      "  return () => {",
+      "    ${2}",
+      "  };",
+      "}, [${3}]);"
+    ]
+  },
+  "TypeScript-React: useRef hook": {
+    "prefix": "_ur",
+    "description": "Typed React useRef hook",
+    "body": [
+      "const ${1:ref} = useRef<${2:HTMLDivElement}>(null);"
+    ]
+  },
+  "TypeScript-React: useMemo hook": {
+    "prefix": "_um",
+    "description": "React useMemo hook",
+    "body": [
+      "const ${1:memoizedValue} = useMemo(() => ${2:compute()}, [${3}]);"
+    ]
+  },
+  "TypeScript-React: useCallback hook": {
+    "prefix": "_ucb",
+    "description": "React useCallback hook",
+    "body": [
+      "const ${1:handleAction} = useCallback((${2}) => {",
+      "  ${3}",
+      "}, [${4}]);"
+    ]
+  },
+  "Redux Toolkit: createSlice": {
+    "prefix": "_rtks",
+    "description": "Create a typed Redux Toolkit slice",
+    "body": [
+      "import { createSlice, PayloadAction } from '@reduxjs/toolkit';",
+      "",
+      "export interface ${1:Feature}State {",
+      "  ${2:value}: ${3:string};",
+      "}",
+      "",
+      "const initialState: ${1:Feature}State = {",
+      "  ${2:value}: ${4:''},",
+      "};",
+      "",
+      "const ${1/(.*)/${1:/downcase}/}Slice = createSlice({",
+      "  name: '${1/(.*)/${1:/downcase}/}',",
+      "  initialState,",
+      "  reducers: {",
+      "    set${2/(.*)/${1:/capitalize}/}(state, action: PayloadAction<${3:string}>) {",
+      "      state.${2:value} = action.payload;",
+      "    },",
+      "  },",
+      "});",
+      "",
+      "export const { set${2/(.*)/${1:/capitalize}/} } = ${1/(.*)/${1:/downcase}/}Slice.actions;",
+      "export default ${1/(.*)/${1:/downcase}/}Slice.reducer;"
+    ]
+  },
+  "Redux Toolkit: createAsyncThunk": {
+    "prefix": "_rtkt",
+    "description": "Create a typed Redux Toolkit async thunk",
+    "body": [
+      "export const ${1:fetchData} = createAsyncThunk<${2:ReturnType}, ${3:void}>(",
+      "  '${4:feature}/${1:fetchData}',",
+      "  async (${5:arg}) => {",
+      "    ${6:// async call}",
+      "  },",
+      ");"
+    ]
+  },
+  "Redux Toolkit: typed store and hooks": {
+    "prefix": "_rtkstore",
+    "description": "Configure a typed Redux Toolkit store with useAppDispatch and useAppSelector",
+    "body": [
+      "import { configureStore } from '@reduxjs/toolkit';",
+      "import { TypedUseSelectorHook, useDispatch, useSelector } from 'react-redux';",
+      "",
+      "import rootReducer from '${1:./reducers}';",
+      "",
+      "export const store = configureStore({",
+      "  reducer: rootReducer,",
+      "});",
+      "",
+      "export type RootState = ReturnType<typeof store.getState>;",
+      "export type AppDispatch = typeof store.dispatch;",
+      "",
+      "export const useAppDispatch: () => AppDispatch = useDispatch;",
+      "export const useAppSelector: TypedUseSelectorHook<RootState> = useSelector;"
+    ]
+  },
   "Typescript-React: basic typescript react template": {
     "prefix": "_tsr",
+    "description": "Legacy React class component template",
     "body": "import * as React from 'react';\n\ninterface I${1:ComponentName}Props { }\n\ninterface I${1:ComponentName}State { }\n\nexport default class ${1:ComponentName} extends React.Component<I${1:ComponentName}Props, I${1:ComponentName}State> {\n  public render() {\n    return (\n      ${2:<span>Body</span>}\n    );\n  }\n}"
   },
   "Typescript-React: typescript react redux template": {
     "prefix": "_tsrr",
+    "description": "Legacy React class component connected with react-redux connect()",
     "body": "import * as React from 'react';\nimport { connect } from 'react-redux';\nimport { AnyAction, Dispatch } from 'redux';\n\n// Component\n\ninterface I${1:ComponentName}StateProps { }\n\ninterface I${1:ComponentName}DispatchProps { }\n\ninterface I${1:ComponentName}Props extends I${1:ComponentName}StateProps, I${1:ComponentName}DispatchProps { }\n\ninterface I${1:ComponentName}State { }\n\nexport class ${1:ComponentName} extends React.Component<I${1:ComponentName}Props, I${1:ComponentName}State> {\n  public render() {\n    return (\n      ${3:<span>Body</span>}\n    );\n  }\n}\n\n// Container\n\ninterface I${1:ComponentName}OwnProps { }\n\nconst mapStateToProps = (state: ${2:IGlobalState}, ownProps: I${1:ComponentName}OwnProps): I${1:ComponentName}StateProps => {\n  return {\n    // ...mapStateToProps\n  };\n};\n\nconst mapDispatchToProps = (dispatch: Dispatch<AnyAction>, ownProps: I${1:ComponentName}OwnProps): I${1:ComponentName}DispatchProps => {\n  return {\n    // ...mapDispatchToProps\n  };\n};\n\nexport default connect(\n  mapStateToProps,\n  mapDispatchToProps,\n)(${1:ComponentName});"
   },
   "Typescript-React: typescript react redux template with i18n support": {
     "prefix": "_tsrri",
+    "description": "Legacy React class component with react-redux and react-i18next",
     "body": "import * as React from 'react';\nimport { InjectedI18nProps, InjectedTranslateProps, translate } from 'react-i18next';\nimport { connect } from 'react-redux';\nimport { AnyAction, Dispatch } from 'redux';\n\nimport i18ns from './i18n';\n\n// Component\n\ninterface I${1:ComponentName}StateProps { }\n\ninterface I${1:ComponentName}DispatchProps { }\n\ninterface I${1:ComponentName}Props extends I${1:ComponentName}StateProps, I${1:ComponentName}DispatchProps, InjectedI18nProps, InjectedTranslateProps { }\n\ninterface I${1:ComponentName}State { }\n\nexport class ${1:ComponentName} extends React.Component<I${1:ComponentName}Props, I${1:ComponentName}State> {\n  constructor(props: I${1:ComponentName}Props) {\n    super(props);\n    this.loadI18ns();\n  }\n\n  public loadI18ns() {\n    const { i18n } = this.props;\n    for (const key in i18ns) {\n      if (i18ns.hasOwnProperty(key)) {\n        i18n.addResourceBundle(key, '${1:ComponentName}', i18ns[key]);\n      }\n    }\n  }\n\n  public render() {\n    const { t } = this.props;\n    return (\n      ${3:<span>{t('text')\\}</span>}\n    );\n  }\n}\n\n// Container\n\ninterface I${1:ComponentName}OwnProps { }\n\nconst mapStateToProps = (state: ${2:IGlobalState}, ownProps: I${1:ComponentName}OwnProps): I${1:ComponentName}StateProps => {\n  return {\n    // ...mapStateToProps\n  };\n};\n\nconst mapDispatchToProps = (dispatch: Dispatch<AnyAction>, ownProps: I${1:ComponentName}OwnProps): I${1:ComponentName}DispatchProps => {\n  return {\n    // ...mapDispatchToProps\n  };\n};\n\nexport default connect(\n  mapStateToProps,\n  mapDispatchToProps,\n)(translate('${1:ComponentName}')(${1:ComponentName}));"
   },
   "Typescript-React: constructor": {
     "prefix": "_con",
+    "description": "React class constructor",
     "body": "constructor(props: I${1:ComponentName}Props) {\n  super(props);\n  ${2}\n}\n${3}"
   },
   "Typescript-React: componentWillMount": {
     "prefix": "_cwm",
+    "description": "Legacy componentWillMount lifecycle",
     "body": "public componentWillMount() {\n  ${1}\n}\n${2}"
   },
   "Typescript-React: componentDidMount": {
     "prefix": "_cdm",
+    "description": "React componentDidMount lifecycle",
     "body": "public componentDidMount() {\n  ${1}\n}\n${2}"
   },
   "Typescript-React: componentWillReceiveProps": {
     "prefix": "_cwr",
+    "description": "Legacy componentWillReceiveProps lifecycle",
     "body": "public componentWillReceiveProps(nextProps: I${1:ComponentName}Props) {\n  ${2}\n}\n${3}"
   },
   "Typescript-React: shouldComponentUpdate": {
     "prefix": "_scup",
+    "description": "React shouldComponentUpdate lifecycle",
     "body": "public shouldComponentUpdate(nextProps: I${1:ComponentName}Props, nextState: I${1:ComponentName}State): boolean {\n  ${2}\n  return true;\n}\n${3}"
   },
   "Typescript-React: componentWillUpdate": {
     "prefix": "_cwup",
+    "description": "Legacy componentWillUpdate lifecycle",
     "body": "public componentWillUpdate(nextProps: I${1:ComponentName}Props, nextState: I${1:ComponentName}State) {\n  ${2}\n}\n${3}"
   },
   "Typescript-React: componentDidUpdate": {
     "prefix": "_cdup",
+    "description": "React componentDidUpdate lifecycle",
     "body": "public componentDidUpdate(prevProps: I${1:ComponentName}Props, prevState: I${1:ComponentName}State) {\n  ${2}\n}\n${3}"
   },
   "Typescript-React: componentWillUnmount": {
     "prefix": "_cwun",
+    "description": "React componentWillUnmount lifecycle",
     "body": "public componentWillUnmount() {\n  ${1}\n}\n${2}"
   }
 }

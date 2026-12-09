@@ -1,57 +1,57 @@
 {
-    "name": "vscode-typescript-react-redux-snippets",
-    "version": "1.0.3",
-    "description": "Typescript React Redux snippets (follow ES6 standard)",
-    "publisher": "chong",
-    "categories": [
-        "Snippets"
-    ],
-    "author": "Chong Guo <cguo@azendless.com>",
-    "scripts": {
-        "test": "tslint -t codeFrame \"**/*.tsx\" \"**/*.d.ts\" -e \"node_modules/**\""
-    },
-    "repository": {
-        "type": "git",
-        "url": "https://github.com/Armour/vscode-typescript-react-redux-snippets.git"
-    },
-    "keywords": [
-        "typescript",
-        "react",
-        "redux",
-        "es6",
-        "snippets"
-    ],
-    "engines": {
-        "vscode": "^1.0.0"
-    },
-    "icon": "images/react.png",
-    "bugs": {
-        "url": "https://github.com/Armour/vscode-typescript-react-redux-snippets/issues"
-    },
-    "homepage": "https://github.com/Armour/vscode-typescript-react-redux-snippets",
-    "contributes": {
-        "snippets": [
-            {
-                "language": "typescript",
-                "path": "./snippets/ts-react.json"
-            },
-            {
-                "language": "typescriptreact",
-                "path": "./snippets/ts-react.json"
-            }
-        ]
-    },
-    "license": "MIT",
-    "displayName": "Typescript React Redux Snippets",
-    "devDependencies": {
-        "@types/react": "^16.4.9",
-        "@types/react-dom": "^16.0.7",
-        "@types/react-redux": "^6.0.6",
-        "@types/react-i18next": "^7.8.2",
-        "react-i18next": "^7.10.1",
-        "redux": "^4.0.0",
-        "tslint": "^5.11.0",
-        "tslint-react": "^3.6.0",
-        "typescript": "^3.0.1"
-    }
+  "name": "vscode-typescript-react-redux-snippets",
+  "version": "2.0.0",
+  "description": "TypeScript, React (Hooks & Class), and Redux Toolkit snippets for VS Code",
+  "publisher": "chong",
+  "categories": [
+    "Snippets"
+  ],
+  "author": "Chong Guo <cguo@azendless.com>",
+  "scripts": {
+    "validate": "node scripts/validate-snippets.js",
+    "typecheck": "tsc --noEmit",
+    "test": "yarn validate && yarn typecheck"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Armour/vscode-typescript-react-redux-snippets.git"
+  },
+  "keywords": [
+    "typescript",
+    "react",
+    "hooks",
+    "redux",
+    "redux-toolkit",
+    "snippets"
+  ],
+  "engines": {
+    "vscode": "^1.0.0"
+  },
+  "icon": "images/react.png",
+  "bugs": {
+    "url": "https://github.com/Armour/vscode-typescript-react-redux-snippets/issues"
+  },
+  "homepage": "https://github.com/Armour/vscode-typescript-react-redux-snippets",
+  "contributes": {
+    "snippets": [
+      {
+        "language": "typescript",
+        "path": "./snippets/ts-react.json"
+      },
+      {
+        "language": "typescriptreact",
+        "path": "./snippets/ts-react.json"
+      }
+    ]
+  },
+  "license": "MIT",
+  "displayName": "Typescript React Redux Snippets",
+  "devDependencies": {
+    "@reduxjs/toolkit": "^2.6.0",
+    "@types/react": "^18.3.18",
+    "react": "^18.3.1",
+    "react-i18next": "^15.4.1",
+    "react-redux": "^9.2.0",
+    "typescript": "^5.8.2"
+  }
 }
